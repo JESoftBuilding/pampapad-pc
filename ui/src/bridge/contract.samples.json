@@ -1556,13 +1556,13 @@
     "ok": false,
     "error": {
       "code": "config_invalid",
-      "message": "La tecla 5 de Grabación para o pausa la grabación con un toque.",
+      "message": "Nombra la acción \"pausa\", que no existe.",
       "where": "pages[0].keys[0].action",
       "problems": [
         {
           "where": "pages[0].keys[0].action",
-          "code": "hold_required",
-          "message": "La tecla 5 de Grabación para o pausa la grabación con un toque.",
+          "code": "action_not_found",
+          "message": "Nombra la acción \"pausa\", que no existe.",
           "severity": "error"
         },
         {

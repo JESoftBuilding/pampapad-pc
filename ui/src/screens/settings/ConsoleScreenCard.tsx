@@ -89,7 +89,7 @@ export function ConsoleScreenCard({ config, setDraft, state }: { config: Config;
         <Time config={config} setDraft={setDraft} path="screen.dimAfterSec" label="Atenuar tras" choices={dimChoices} />
         <Time config={config} setDraft={setDraft} path="screen.offAfterSec" label="Apagar la pantalla tras" choices={offChoices} />
         <Time config={config} setDraft={setDraft} path="sleepAfterSec" label="Dormir del todo tras" choices={sleepChoices} disabled={!sleeps} hint={sleepHint} />
-        <Slider config={config} setDraft={setDraft} path="holdMs" label="Mantener para PARAR y PAUSAR" min={500} max={3000} step={100} text={holdText} />
+        <Slider config={config} setDraft={setDraft} path="holdMs" label="Mantener una tecla" min={500} max={3000} step={100} text={holdText} />
         <Slider config={config} setDraft={setDraft} path="strip.brightness" label="Brillo de la tira" min={0} max={100} step={5} text={percent} />
       </div>
       <p className="text-xs text-muted">Siempre encendida mientras se graba o se está en pausa.</p>

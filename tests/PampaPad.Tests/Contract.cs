@@ -156,11 +156,11 @@ public class Contract
             ["error"] = Node(Envelope.Error(5, new Failure(ErrorCodes.UnknownRequest, "No existe el pedido config.sav.", "request"))),
 
             // Un guardado que frena: el mensaje y el lugar son los del primer problema, y la lista trae todos (config_invalid).
-            ["saveRejected"] = Node(Envelope.Error(7, new Failure(ErrorCodes.ConfigInvalid, "La tecla 5 de Grabación para o pausa la grabación con un toque.", "pages[0].keys[0].action")
+            ["saveRejected"] = Node(Envelope.Error(7, new Failure(ErrorCodes.ConfigInvalid, "Nombra la acción \"pausa\", que no existe.", "pages[0].keys[0].action")
             {
                 Problems =
                 [
-                    new Problem("pages[0].keys[0].action", ProblemCodes.HoldRequired, "La tecla 5 de Grabación para o pausa la grabación con un toque.", Severity.Error),
+                    new Problem("pages[0].keys[0].action", ProblemCodes.ActionNotFound, "Nombra la acción \"pausa\", que no existe.", Severity.Error),
                     savedWarning,
                 ],
             })),
