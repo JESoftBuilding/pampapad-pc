@@ -24,15 +24,13 @@ public class ValidatorObsTests
         Validator.Validate(JsonSerializer.Deserialize<Config>(
             Template.Replace("__KEYS__", keys, StringComparison.Ordinal).Replace("__REQUEST__", request, StringComparison.Ordinal), Json.Options)!);
 
+    // Desde la 1.6.1 (decisión 49), pedir mantener es cosa de onHold en la biblioteca: el validador no obliga a ninguna tecla.
     [Theory]
     [InlineData("parar")]
     [InlineData("pausar")]
-    public void A_key_that_stops_or_pauses_with_a_tap_is_an_error(string action)
+    public void A_key_that_stops_or_pauses_with_a_tap_is_not_a_problem(string action)
     {
-        Problem problem = Assert.Single(Validate($$"""{ "position": 12, "label": "Mal", "action": "{{action}}" }"""));
-
-        Assert.Equal(("pages[0].keys[0].action", ProblemCodes.HoldRequired, Severity.Error), (problem.Where, problem.Code, problem.Severity));
-        Assert.Contains("La tecla 12 de Grabación", problem.Message, StringComparison.Ordinal);
+        Assert.Empty(Validate($$"""{ "position": 12, "label": "Tecla", "action": "{{action}}" }"""));
     }
 
     [Theory]
@@ -40,11 +38,9 @@ public class ValidatorObsTests
     [InlineData("PauseRecord")]
     [InlineData("ToggleRecord")]
     [InlineData("ToggleRecordPause")]
-    public void A_key_whose_tap_asks_obs_to_stop_or_pause_is_also_an_error(string request)
+    public void A_key_whose_tap_asks_obs_to_stop_or_pause_is_not_a_problem_either(string request)
     {
-        Problem problem = Assert.Single(Validate("""{ "position": 1, "label": "Pedido", "action": "pedido" }""", request));
-
-        Assert.Equal(("pages[0].keys[0].action", ProblemCodes.HoldRequired), (problem.Where, problem.Code));
+        Assert.Empty(Validate("""{ "position": 1, "label": "Pedido", "action": "pedido" }""", request));
     }
 
     [Fact]
@@ -70,12 +66,5 @@ public class ValidatorObsTests
         Problem problem = Assert.Single(Validate("", request));
 
         Assert.Equal(("actions[4].steps[1].requestType", ProblemCodes.RequestForbidden, Severity.Error), (problem.Where, problem.Code, problem.Severity));
-    }
-
-    [Fact]
-    public void An_action_that_is_missing_or_empty_neither_stops_nor_pauses()
-    {
-        Assert.False(Validator.StopsOrPauses(null));
-        Assert.False(Validator.StopsOrPauses(new PampaPad.Core.Action { Id = "x", Name = "X", Steps = [] }));
     }
 }

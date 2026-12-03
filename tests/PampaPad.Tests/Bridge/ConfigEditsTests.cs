@@ -171,15 +171,12 @@ public sealed class ConfigEditsTests : IAsyncLifetime
     }
 
     [Fact]
-    public async Task A_key_that_stops_with_a_tap_is_refused_and_writes_nothing()
+    public async Task A_key_that_stops_with_a_tap_is_saved_like_any_other()
     {
-        string before = ConfigText;
-
         using JsonDocument reply = await AssignAsync("""{"page":"grabacion","position":1,"label":"Parar","action":"parar"}""");
 
-        Assert.Equal(ErrorCodes.ConfigInvalid, Code(reply));
-        Assert.Contains(reply.RootElement.GetProperty("error").GetProperty("problems").EnumerateArray(), p => p.GetProperty("code").GetString() == ProblemCodes.HoldRequired);
-        Assert.Equal(before, ConfigText);
+        Assert.Null(Code(reply));                                    // desde la 1.6.1 (decisión 49) mantener lo pide sólo onHold
+        Assert.Equal("parar", _rig.Library.Current.Pages![0].Keys!.Single(k => k.Position == 1).Action);
     }
 
     [Theory]

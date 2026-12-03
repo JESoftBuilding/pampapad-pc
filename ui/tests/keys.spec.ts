@@ -200,9 +200,9 @@ test("un guardado que falla se muestra, con cada problema y su ubicación", asyn
       ok: false,
       error: {
         code: "config_invalid",
-        message: "La tecla 5 de Grabación para o pausa la grabación con un toque.",
+        message: 'Nombra la acción "pausa", que no existe.',
         where: "pages[0].keys[0].action",
-        problems: [{ where: "pages[0].keys[0].action", code: "hold_required", message: "La tecla 5 de Grabación para o pausa la grabación con un toque.", severity: "error" }],
+        problems: [{ where: "pages[0].keys[0].action", code: "action_not_found", message: 'Nombra la acción "pausa", que no existe.', severity: "error" }],
       },
     }),
   );
@@ -211,7 +211,7 @@ test("un guardado que falla se muestra, con cada problema y su ubicación", asyn
   await page.getByRole("button", { name: "Guardar" }).click();
 
   const alert = page.getByRole("alert").filter({ hasText: "No se guardó" });
-  await expect(alert).toContainText("para o pausa la grabación con un toque");
+  await expect(alert).toContainText('Nombra la acción "pausa", que no existe.');
   await expect(alert).toContainText("pages[0].keys[0].action");
   await expect(page.getByRole("button", { name: "Guardar" })).toBeEnabled();
 });

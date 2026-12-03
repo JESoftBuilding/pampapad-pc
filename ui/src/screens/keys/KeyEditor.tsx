@@ -102,7 +102,7 @@ export function KeyEditor({ page, position, current, actions, scripts, problems,
           </optgroup>
         </Select>
       </Field>
-      <Field label="Al mantener" htmlFor="key-hold" hint="Parar y pausar van acá: con un toque, el validador no deja guardar (02 §6).">
+      <Field label="Al mantener" htmlFor="key-hold" hint="Lo que va acá pide mantener la tecla. Para que una tecla sólo responda si se la mantiene, dejá vacío «Qué hace».">
         <Select
           id="key-hold"
           value={current?.onHold?.action ?? ""}

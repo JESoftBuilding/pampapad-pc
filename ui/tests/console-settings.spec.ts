@@ -104,7 +104,7 @@ test("apagar el sonido de un aviso lo escribe en console.alerts, y no_pc viene c
 
 test("Volver a los valores por defecto pide confirmación y borra sólo el bloque console", async ({ page }) => {
   await withConfig(page, { moduleKey: { layer: "grabacion" }, console: { holdMs: 2000, alerts: { obs_lost: { light: false } }, inventado: 1 } });
-  await expect(screenCard(page).getByText("Mantener para PARAR y PAUSAR: 2,0 s")).toBeVisible();
+  await expect(screenCard(page).getByText("Mantener una tecla: 2,0 s")).toBeVisible();
 
   await screenCard(page).getByRole("button", { name: "Volver a los valores por defecto" }).click();
   await screenCard(page).getByRole("button", { name: "No" }).click();
@@ -112,7 +112,7 @@ test("Volver a los valores por defecto pide confirmación y borra sólo el bloqu
 
   await screenCard(page).getByRole("button", { name: "Volver a los valores por defecto" }).click();
   await screenCard(page).getByRole("button", { name: "Sí, volver" }).click();
-  await expect(screenCard(page).getByText("Mantener para PARAR y PAUSAR: 1,0 s")).toBeVisible();
+  await expect(screenCard(page).getByText("Mantener una tecla: 1,0 s")).toBeVisible();
   await save(page);
 
   const saved = await lastSaved(page);
