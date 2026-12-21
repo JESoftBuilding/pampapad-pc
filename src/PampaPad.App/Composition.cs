@@ -223,6 +223,7 @@ internal sealed partial class Composition : IAsyncDisposable
 
         StartConsole();
         StartPcLights();
+        StartAdvisorWatch();
 
         if (_dispatcher is not null)
         {

@@ -123,6 +123,13 @@ export function pcLightsText(state: "off" | "connected" | "unreachable", zone?: 
   }
 }
 
+/** La charla de voz que corre (1.7.0), con el estado en las palabras de lazo.py. */
+export function advisorText(advisor?: { name: string; phase: "listening" | "thinking" | "speaking" }): string {
+  if (advisor === undefined) return "Ninguna charla abierta";
+  const phase = { listening: "escuchando", thinking: "pensando", speaking: "hablando" }[advisor.phase];
+  return `${advisor.name} · ${phase}`;
+}
+
 /** Los atajos globales. Apagados es lo normal en la copia de desarrollo (05 §10). */
 export function hotkeysText(enabled: boolean, registered: number, rejected: number): string {
   if (!enabled) {

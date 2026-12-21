@@ -77,6 +77,9 @@ public sealed record AppState
 
     /// <summary>Las luces de la PC por OpenRGB, con la zona que se maneja (1.6.0). Sin zona en local.json, apagadas.</summary>
     public PcLightsLink PcLights { get; init; } = PcLightsLink.Off;
+
+    /// <summary>La charla de voz que corre, o null. La pone sólo AdvisorWatch (plan de la 1.7.0).</summary>
+    public AdvisorState? Advisor { get; init; }
 }
 
 public sealed record HotkeysState(int Registered, int Rejected);

@@ -628,3 +628,16 @@ Desde la 1.6.1 el programa no obliga a mantener para parar o pausar (decisión 4
 | 2 | Grabando, un toque en Pausa | OBS pausa enseguida, sin mantener |
 | 3 | En pausa, mantener Pausa | OBS sigue grabando |
 | 4 | Grabando, un toque en Grabar (la 12) y después mantenerla | El toque no para, porque es "grabar" y ya graba. Mantenerla, para: parar sigue en su "Al mantener" |
+
+## 1.7.0: el agente de voz en la consola
+
+Desde la 1.7.0 el programa lee `%LOCALAPPDATA%\asesores` cada medio segundo (decisión 50): la charla de voz que corre sale en la línea de escena, en la tira, en la bandeja y en Estado → Conexiones. Se repasa con la 1.7.0 instalada, la consola conectada y `Sistemas/asesores-voz` en `4ea171b` o después.
+
+| N | Qué hacer | Qué tiene que pasar |
+|---|---|---|
+| 1 | En Escritorio, tecla 6 (Entrenador) | Mientras saluda y arranca, la línea de escena dice `ENTRENADOR PENSANDO` y la tira titila en verde a 1 Hz; cuando termina de hablar, `ENTRENADOR ESCUCHANDO` con la tira verde tenue |
+| 2 | Decirle algo | Al callarse vos: `PENSANDO`; cuando contesta: `ENTRENADOR HABLANDO`, la tira verde plena |
+| 3 | Mirar la bandeja y Estado → Conexiones | El texto de ayuda suma "Entrenador · …" y la fila "Asesor de voz" dice lo mismo |
+| 4 | Con la charla abierta, tocar la tecla de otro asesor (cuando haya un segundo) | 5 s de `OCUPADO: ENTRENADOR` en ámbar; después vuelve el estado |
+| 5 | Otro toque en la tecla 6 | Se despide y, al cerrar, la línea vuelve a la escena o queda vacía sin OBS, la tira se apaga y la fila dice "Ninguna charla abierta" |
+| 6 | Con OBS abierto y grabando, abrir la charla | La tira sigue roja (la grabación gana); la línea de escena muestra al Entrenador en vez de la escena |

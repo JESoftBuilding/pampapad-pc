@@ -80,6 +80,10 @@ export const stateSchema = z.object({
     .optional(),
   // Las luces de la PC por OpenRGB (plan de la 1.6.0, decisión 8): off sin zona elegida; zone es "dispositivo · zona".
   pcLights: z.object({ state: z.enum(["off", "connected", "unreachable"]), zone: z.string().optional() }),
+  // La charla de voz que corre (plan de la 1.7.0); falta si no hay ninguna. color es "#RRGGBB" o vacío; busyAt, el último toque a otro asesor.
+  advisor: z
+    .object({ name: z.string(), phase: z.enum(["listening", "thinking", "speaking"]), color: z.string(), busyAt: z.string().optional() })
+    .optional(),
 });
 
 // config.json (02 §4), tipado sin cerrar ningún nivel: z.looseObject deja pasar lo que la página no conoce, que vuelve igual en

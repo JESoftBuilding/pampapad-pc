@@ -1,5 +1,5 @@
 import type { Snapshot, State } from "@/bridge/contract";
-import { consoleText, hotkeysText, obsText, pcLightsText, recordingText } from "@/model/status";
+import { advisorText, consoleText, hotkeysText, obsText, pcLightsText, recordingText } from "@/model/status";
 import { Card, CardTitle } from "@/ui/card";
 
 /**
@@ -23,6 +23,8 @@ export function Connections({ state, settings }: { state: State; settings: Snaps
         <dd>{consoleText(state.console.state, state.console.port, state.console)}</dd>
         <dt className="text-muted">Luces de la PC</dt>
         <dd>{pcLightsText(state.pcLights.state, state.pcLights.zone)}</dd>
+        <dt className="text-muted">Asesor de voz</dt>
+        <dd>{advisorText(state.advisor)}</dd>
         <dt className="text-muted">Atajos</dt>
         <dd>
           {hotkeysText(settings.hotkeysEnabled, state.hotkeys.registered, state.hotkeys.rejected)}

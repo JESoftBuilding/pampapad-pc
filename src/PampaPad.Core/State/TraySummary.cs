@@ -84,6 +84,11 @@ public sealed partial record TraySummary(TrayIcon Icon, string Tooltip, bool Can
             Add(TrayIcon.Idle, "PampaPad · OBS conectado");
         }
 
+        if (state.Advisor is { } advisor)
+        {
+            texts.Add($"{advisor.Name} · {PhaseText(advisor.Phase)}");
+        }
+
         if (obs.Link == ObsLinkState.Ready && obs.MicMuted)
         {
             texts.Add("micrófono silenciado");
@@ -236,6 +241,14 @@ public sealed partial record TraySummary(TrayIcon Icon, string Tooltip, bool Can
         int end = where.IndexOf(']', keys);
         return end < 0 ? null : where[..(end + 1)];
     }
+
+    /// <summary>El estado del asesor en palabras, como lo escribe lazo.py (plan de la 1.7.0).</summary>
+    public static string PhaseText(AdvisorPhase phase) => phase switch
+    {
+        AdvisorPhase.Thinking => "pensando",
+        AdvisorPhase.Speaking => "hablando",
+        _ => "escuchando",
+    };
 
     // Tiempo grabado como 0:34:12; las horas no se cortan en 24.
     private static string Clock(TimeSpan recorded) => $"{(int)recorded.TotalHours}:{recorded.Minutes:00}:{recorded.Seconds:00}";

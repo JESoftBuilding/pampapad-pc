@@ -234,6 +234,7 @@ public class Contract
         Running = [new RunningAction(RunId, "marca-largo", Trigger.Key)],
         Console = new ConsoleLink(ConsoleLinkState.Connected, "COM20") { Firmware = "0.1.5", Capabilities = 0xC7, Energy = 0, SettingsFingerprint = 0x6BEB, SettingsInSync = true, Receiver = new ReceiverLink("0.1.0", true) },
         PcLights = new PcLightsLink(PcLightsLinkState.Connected, "ASUS ROG STRIX B450-F GAMING II · RGB Header"),
+        Advisor = new AdvisorState("Entrenador", AdvisorPhase.Speaking, "#2ECC71", At),
         Alert = new GraveAlert(AlertTexts.MicMuted, 2, 2, "MIC MUDO", "ESTAS GRABANDO", "", "MIC: ABRIR   CLICK: YA SE", At, Light: true, Sound: true),
     });
 
