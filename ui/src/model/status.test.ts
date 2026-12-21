@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { clock, consoleText, failureText, portLabel, hotkeysText, libraryText, obsText, recordingText, updateText, type ObsLink } from "./status";
+import { advisorText, clock, consoleText, failureText, portLabel, hotkeysText, libraryText, obsText, recordingText, updateText, type ObsLink } from "./status";
 
 describe("obsText, con los textos de la bandeja", () => {
   it.each([
@@ -151,5 +151,12 @@ describe("failureText", () => {
 
   it("sin paso, sólo el mensaje", () => {
     expect(failureText(undefined, undefined, "La acción no existe.")).toBe("La acción no existe.");
+  });
+});
+
+describe("advisorText (1.7.0)", () => {
+  it("nombra al asesor con el estado en palabras de lazo.py, o dice que no hay charla", () => {
+    expect(advisorText({ name: "Entrenador", phase: "thinking" })).toBe("Entrenador · pensando");
+    expect(advisorText(undefined)).toBe("Ninguna charla abierta");
   });
 });

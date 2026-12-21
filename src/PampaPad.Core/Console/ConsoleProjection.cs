@@ -11,7 +11,7 @@ public static class ConsoleProjection
     public const int StripLeds = 8;
     public const int SceneLetters = 21;
 
-    /// <summary>Lo que dura el aviso leve de una acción que falló en la línea de escena (04:147).</summary>
+    /// <summary>Lo que dura el aviso leve de una acción que falló en la línea de escena (04:147). También el de OCUPADO (1.7.0).</summary>
     public static readonly TimeSpan FailureShown = TimeSpan.FromSeconds(5);
 
     // Colores de LED, sin corrección (04 §7): el ámbar de la marca y el rojo puro, que en la tira se ve rojo.
@@ -51,12 +51,13 @@ public static class ConsoleProjection
             Flags2: Flags2(obs, state.Alert));
 
         // La tira (decisión 2): la de la grabación y, encima, el aviso titilando 4 veces por segundo en su color si su luz está prendida.
+        // Debajo de las dos, el color del asesor de voz que corre (plan de la 1.7.0).
         LedColor led = (state.Alert, recording) switch
         {
             ({ Light: true } alert, _) => (alert.Tone == 2 ? Red : Amber) with { Effect = LedEffect.Blink4Hz },
             (_, ConsoleRecording.Recording) => Red,
             (_, ConsoleRecording.Paused) => Amber,
-            _ => LedColor.Off,
+            _ => AdvisorLed(state.Advisor),
         };
 
         return new ConsoleFrame(screen, keys, SceneLine(state, now), SmallLine(state, screen.Flags), [.. Enumerable.Repeat(led, StripLeds)], AlertOf(state.Alert));
@@ -118,8 +119,30 @@ public static class ConsoleProjection
             return new ConsoleText(Letters($"FALLO{step}: {failure.ActionName}"), 1);
         }
 
+        // Un asesor de voz corriendo tapa la escena (plan de la 1.7.0); el toque a otro asesor, 5 s en ámbar.
+        if (state.Advisor is { } advisor)
+        {
+            return advisor.BusyAt is { } busy && now >= busy && now - busy < FailureShown
+                ? new ConsoleText(Letters($"OCUPADO: {advisor.Name}"), 1)
+                : new ConsoleText(Letters($"{advisor.Name} {TraySummary.PhaseText(advisor.Phase)}"));
+        }
+
         // Sin OBS listo la escena que se sabe puede ser vieja: la línea queda vacía.
         return new ConsoleText(state.Obs.Link == ObsLinkState.Ready ? Letters(state.Obs.SceneName ?? "") : "");
+    }
+
+    // Escuchando, el color a un cuarto; pensando, titilando a 1 Hz; hablando, pleno. Sin color "#RRGGBB" legible, apagada.
+    private static LedColor AdvisorLed(AdvisorState? advisor)
+    {
+        if (advisor is null || advisor.Color.Length != 7 || advisor.Color[0] != '#'
+            || !int.TryParse(advisor.Color.AsSpan(1), NumberStyles.HexNumber, CultureInfo.InvariantCulture, out int rgb))
+        {
+            return LedColor.Off;
+        }
+
+        int divisor = advisor.Phase == AdvisorPhase.Listening ? 4 : 1;
+        var color = new LedColor((byte)((rgb >> 16) / divisor), (byte)(((rgb >> 8) & 0xFF) / divisor), (byte)((rgb & 0xFF) / divisor));
+        return advisor.Phase == AdvisorPhase.Thinking ? color with { Effect = LedEffect.Blink1Hz } : color;
     }
 
     private static string Letters(string text) => ShortLabels.Cut(ShortLabels.Screen(text), SceneLetters).TrimEnd();

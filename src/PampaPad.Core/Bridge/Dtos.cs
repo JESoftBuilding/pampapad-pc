@@ -116,6 +116,7 @@ public sealed record ConditionTypeView(string Id, string Name, IReadOnlyList<Fie
 /// <summary>
 /// El estado tal como viaja: el de AppState, con el tiempo grabado en milisegundos y el enlace con OBS con guion bajo. Alert es el aviso
 /// grave a la vista (9b). PcLights, las luces de la PC con su zona (1.6.0, decisión 8): por app.snapshot llega también a state_read.
+/// Advisor, la charla de voz que corre (1.7.0); falta si no hay ninguna.
 /// </summary>
 public sealed record StateView(
     long Seq,
@@ -131,7 +132,8 @@ public sealed record StateView(
     ConsoleLink Console,
     GraveAlert? Alert,
     string? OverlayPage,
-    PcLightsLink PcLights)
+    PcLightsLink PcLights,
+    AdvisorState? Advisor = null)
 {
     public static StateView From(AppState state)
     {
@@ -150,7 +152,8 @@ public sealed record StateView(
             state.Console,
             state.Alert,
             state.OverlayPage,
-            state.PcLights);
+            state.PcLights,
+            state.Advisor);
     }
 }
 

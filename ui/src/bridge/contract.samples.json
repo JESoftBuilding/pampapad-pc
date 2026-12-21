@@ -130,6 +130,12 @@
             "pcLights": {
               "state": "connected",
               "zone": "ASUS ROG STRIX B450-F GAMING II · RGB Header"
+            },
+            "advisor": {
+              "name": "Entrenador",
+              "phase": "speaking",
+              "color": "#2ECC71",
+              "busyAt": "2026-10-14T23:30:00-03:00"
             }
           },
           "stepTypes": [
@@ -1440,6 +1446,12 @@
         "pcLights": {
           "state": "connected",
           "zone": "ASUS ROG STRIX B450-F GAMING II · RGB Header"
+        },
+        "advisor": {
+          "name": "Entrenador",
+          "phase": "speaking",
+          "color": "#2ECC71",
+          "busyAt": "2026-10-14T23:30:00-03:00"
         }
       }
     },
